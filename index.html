@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>ROYAL TIRY | پنل خدمات</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:22px 16px 28px;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#071d18,#102b25 55%,#071b19);
+ color:#fff;min-height:100vh
+}
+.header{text-align:center;margin:8px 0 25px}
+.crown{font-size:34px}
+h2{font-size:22px;color:#e7c66e;margin:8px 0}
+.subtitle{font-size:12px;color:#b9c9c2}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px
+}
+.platform{
+ min-height:76px;border:1px solid #527b68;
+ border-radius:16px;
+ background:linear-gradient(120deg,#ffffff18,#ffffff08);
+ color:white;display:flex;align-items:center;
+ justify-content:center;gap:10px;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;box-shadow:0 5px 15px #0003
+}
+.platform:active{transform:scale(.97)}
+.logo{
+ width:34px;height:34px;object-fit:contain;
+ border-radius:9px
+}
+.letter{
+ width:34px;height:34px;border-radius:10px;
+ display:grid;place-items:center;
+ font-size:19px;font-weight:bold;color:white
+}
+.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)}
+.telegram{background:#229ed9}
+.tiktok{background:#111;border:1px solid #555}
+.rubika{background:#8b55d9}
+.twitter{background:#111}
+.youtube{background:#f00}
+.threads{background:#252525}
+.eitaa{background:#e68b22}
+.bale{background:#168de2}
+.home{
+ width:100%;margin-top:22px;padding:17px;
+ border:0;border-radius:15px;
+ background:linear-gradient(100deg,#1677d2,#249cf0);
+ color:white;font-size:15px;font-weight:bold;
+ cursor:pointer
+}
+.footer{text-align:center;color:#78958a;font-size:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="header">
+ <div class="crown">👑</div>
+ <h2>ROYAL TIRY</h2>
+ <div class="subtitle">پلتفرم موردنظر خود را انتخاب کنید</div>
+</div>
+
+<div class="grid">
+ <button class="platform" onclick="choose('instagram')">
+  <img class="logo" src="https://cdn.simpleicons.org/instagram/E4405F">
+  اینستاگرام
+ </button>
+ <button class="platform" onclick="choose('telegram')">
+  <img class="logo" src="https://cdn.simpleicons.org/telegram/229ED9">
+  تلگرام
+ </button>
+ <button class="platform" onclick="choose('tiktok')">
+  <span class="letter tiktok">♪</span> تیک‌تاک
+ </button>
+ <button class="platform" onclick="choose('rubika')">
+  <span class="letter rubika">R</span> روبیکا
+ </button>
+ <button class="platform" onclick="choose('twitter')">
+  <span class="letter twitter">𝕏</span> توییتر
+ </button>
+ <button class="platform" onclick="choose('youtube')">
+  <img class="logo" src="https://cdn.simpleicons.org/youtube/FF0000">
+  یوتیوب
+ </button>
+ <button class="platform" onclick="choose('threads')">
+  <span class="letter threads">@</span> تردز
+ </button>
+ <button class="platform" onclick="choose('eitaa')">
+  <span class="letter eitaa">ای</span> ایتا
+ </button>
+ <button class="platform" onclick="choose('bale')">
+  <span class="letter bale">ب</span> بله
+ </button>
+</div>
+
+<button class="home" onclick="goHome()">
+ 🏠 بازگشت به منوی اصلی
+</button>
+
+<div class="footer">ROYAL TIRY • خدمات دیجیتال</div>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function choose(platform){
+ if(tg.initData){
+  tg.sendData(JSON.stringify({
+   action:"select_platform",
+   platform:platform
+  }));
+ }else{
+  alert("این صفحه را از داخل ربات تلگرام باز کنید.");
+ }
+}
+function goHome(){
+ if(tg.initData){
+  tg.sendData(JSON.stringify({action:"main_menu"}));
+ }else{
+  alert("این صفحه را از داخل ربات تلگرام باز کنید.");
+ }
+}
+</script>
+</body>
+</html>
