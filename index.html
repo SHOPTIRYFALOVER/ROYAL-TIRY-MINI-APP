@@ -82,7 +82,7 @@ h2{font-size:22px;color:#e7c66e;margin:8px 0}
  <button class="platform" onclick="choose('rubika')">
   <span class="letter rubika">R</span> روبیکا
  </button>
- <button class="platform" onclick="choose('twitter')">
+ <button class="platform" onclick="choose('x')">
   <span class="letter twitter">𝕏</span> توییتر
  </button>
  <button class="platform" onclick="choose('youtube')">
@@ -107,26 +107,31 @@ h2{font-size:22px;color:#e7c66e;margin:8px 0}
 <div class="footer">ROYAL TIRY • خدمات دیجیتال</div>
 
 <script>
-const tg=window.Telegram.WebApp;
+const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-function choose(platform){
- if(tg.initData){
-  tg.sendData(JSON.stringify({
-   action:"select_platform",
-   platform:platform
-  }));
- }else{
-  alert("این صفحه را از داخل ربات تلگرام باز کنید.");
+const params = new URLSearchParams(window.location.search);
+const botUsername = (params.get("bot") || "").replace(/^@/, "");
+
+function openBot(payload){
+ if(!botUsername){
+  alert("نام کاربری ربات مشخص نیست. لطفاً از منوی ربات وارد شوید.");
+  return;
  }
+
+ const link = "https://t.me/" + botUsername +
+              "?start=" + encodeURIComponent(payload);
+
+ tg.openTelegramLink(link);
 }
+
+function choose(platform){
+ openBot("platform_" + platform);
+}
+
 function goHome(){
- if(tg.initData){
-  tg.sendData(JSON.stringify({action:"main_menu"}));
- }else{
-  alert("این صفحه را از داخل ربات تلگرام باز کنید.");
- }
+ openBot("home");
 }
 </script>
 </body>
